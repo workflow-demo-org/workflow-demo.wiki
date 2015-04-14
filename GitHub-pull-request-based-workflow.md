@@ -116,7 +116,7 @@ always look as if they are applied on top of development master branch. This is 
 in Subversion when local sandbox is updated to match the central tree: local changes applied on top of the
 tree head state. As with Subversion, a conflict is possible. 
 **Unlike Subversion, your changes are already committed into your local git clone**, 
-so if you screw resolving a merge conflict, you can "go back in time" with a single
+so if you make a mess trying to resolve a merge conflict, you can "go back in time" with a single
 command and start over!
 
 Rebasing upstream changes under your changes is also an important step to allow your own changes to merge back cleanly
