@@ -10,6 +10,12 @@ In centralized systems like Subversion, the tie-breaking decision is taken by th
 
 It must be pretty clear what `svn` just did. Now we can translate the names of the things it did in gitese. When your clean sandbox was quickly brought up to date by appending to its history, `svn` _fast-forwarded_ it. And when it saved the patch, then fast-forwarded your container and then reapplied the patch, it _rebased_ your changes on top of the repository state. The rebase is nothing else than replacing a base revision under some changes that happened later. Rebase always changes the history.
 
-Is this important? In `svn` it was not. Your sandbox is yours and yours alone, and no one gets to see the history or base their work on it. So the choice to rebase was done by the tool. In Git, no such luxury. Git was designed as a distributed source control system without a central server. In the early years, there was no GitHub, kernel hackers were real kernel hackers and e-mailed each other their pull requests. This means than in Git one just does not simply rewrite history whenever he wishes, since the tool does not know is it possible or not that someone has already based their work on a state in the history that rebase would rewrite (and hence eliminate and replace with another state--remember what a definition of the state is? even if code is same, but history different, it is a different state!)
+Subversion update applies a _fast-forward_ to the sandbox that has changes as part of a _rebase_. | 
+--- | ---
+
+Rebase rewrites history. |
+--- | ---
+
+Is this important? In Subversion it was not. Your sandbox is yours and yours alone, and no one gets to see the history or base their work on it. So the choice to rebase was done by the tool. In Git, no such luxury. Git was designed as a distributed source control system without a central server. In the early years, there was no GitHub, kernel hackers were real kernel hackers and e-mailed each other their pull requests. This means than in Git one just does not simply rewrite history whenever he wishes, since the tool does not know is it possible or not that someone has already based their work on a state in the history that rebase would rewrite (and hence eliminate and replace with another state--remember what a definition of the state is? Even if the code is same, but history differs, it is a different state!)
 
 _TBC_
