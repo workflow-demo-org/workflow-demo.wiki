@@ -10,7 +10,7 @@ In centralized systems like Subversion, the tie-breaking decision is taken by th
 
 It must be pretty clear what `svn` just did. Now we can translate the names of the things it did in gitese. When your clean sandbox was quickly brought up to date by appending to its history, `svn` _fast-forwarded_ it. And when it saved the patch, then fast-forwarded your container and then reapplied the patch, it _rebased_ your changes on top of the repository state. The rebase is nothing else than replacing a base revision under some changes that happened later. Rebase always changes the history.
 
-Subversion update applies a _fast-forward_ to the sandbox that has changes as part of a _rebase_. | 
+Subversion update applies a _fast-forward_ to a modified sandbox as part of a _rebase_. | 
 --- | ---
 
 Rebase rewrites history. |
