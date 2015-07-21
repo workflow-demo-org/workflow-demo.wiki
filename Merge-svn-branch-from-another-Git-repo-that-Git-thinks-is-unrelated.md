@@ -43,7 +43,7 @@ Note the checkout took a while. Git had to replace all files in the worktree. No
     
         git-svn-id: http://svn.code.sf.net/p/kaldi/code@5041 5e6a8d80-dfce-4ca6-a32a-6e07a63d50c8
     
-Looks like it (you might use the original Subversion history, if it were available). Note that this Subversion revision is not in our Git repo, as we do not import branches. See if it's parent is:
+Looks like it (you might use the original Subversion history, if it were available). Note that this Subversion revision is not in our Git repo, as we do not import branches. See if its parent is:
 
     kkm@yupana:~/work/nnet3test[nnet3orig]$ git log -1 3246800~1
     commit b2869f7ea89dc188c8a58e67c3e9c6bca64d2d3b
