@@ -107,7 +107,7 @@ Note the historically first commit *4f71fee* here. It becomes the child of the g
     kkm@yupana:~/work/nnet3test[nnet3]$ git diff 4f71fee 428af53b
     kkm@yupana:~/work/nnet3test[nnet3]$
     
-Now make git think as if the last commit branched off out master (commit *428af53b*). Note that git wants full SHA1, so we expand them first using `git rev-parse`:
+Now make git think as if the last commit branched off out master (commit *428af53b*). Note that git wants full SHA1 hashes in the `graft` file, so we expand them first using `git rev-parse`:
 
     kkm@yupana:~/work/nnet3test[nnet3]$ echo `git rev-parse 4f71fee 428af53b`
     4f71fee22f1354d833d7a02ce9123734b15f2735 428af53b5781472d8c98074e4562a67bb6175a46
