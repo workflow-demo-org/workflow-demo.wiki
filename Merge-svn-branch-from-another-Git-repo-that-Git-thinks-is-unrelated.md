@@ -102,23 +102,23 @@ And see how the history abruptly ends at the creation point. Since parent did no
     a5938d8 sandbox/nnet3: committing some early drafts of code.  This is mostly just to share with others to get comments.
     4f71fee Creating new sandbox as a copy of trunk: ^/sandbox/nnet3 3
 
-Note the first commit *4f71fee* here. It becomes the child of the graft point we found a few steps above. Make sure the diff is empty:
+Note the historically first commit *4f71fee* here. It becomes the child of the graft point we found a few steps above. Make sure the diff is empty:
 
     kkm@yupana:~/work/nnet3test[nnet3]$ git diff 4f71fee 428af53b
     kkm@yupana:~/work/nnet3test[nnet3]$
     
-Now, make git think as if the last commit branched off out master (commit 428af53b). Note that git wants full SHA1, so we expand them first using `git rev-parse`:
+Now make git think as if the last commit branched off out master (commit *428af53b*). Note that git wants full SHA1, so we expand them first using `git rev-parse`:
 
     kkm@yupana:~/work/nnet3test[nnet3]$ echo `git rev-parse 4f71fee 428af53b`
     4f71fee22f1354d833d7a02ce9123734b15f2735 428af53b5781472d8c98074e4562a67bb6175a46
     kkm@yupana:~/work/nnet3test[nnet3]$ echo `git rev-parse 4f71fee 428af53b` >> .git/info/grafts
 
-Graft is a nice feature. Git now knows that 4f71fee has 428af53b as its parent. This means we can look at the diffs that looks like "what will be merged" (note the 3 dot syntax):
+Grafts are a nice feature. Git now knows that 4f71fee has 428af53b as its parent. This means we can look at the diffs that looks like "what will be merged" (note the 3 dot syntax):
     
     kkm@yupana:~/work/nnet3test[nnet3]$ git diff master...nnet3
      . . . .
      
-Looks good now, so we can make the graft permanent. The `grafts` file is local to your repo, so others would not see the history graft! (there is another git feature, `git replace`, that creates essentially permanent, fetchable grafts, but we'll do it the old school way).
+Looks good now, so we can make the graft permanent. The `grafts` file is local to your repo, so others would not see the history graft! (there is another git feature, namely `git replace`, that creates essentially permanent, fetchable grafts, but we'll do it the old school way).
 
     kkm@yupana:~/work/nnet3test[nnet3]$ git filter-branch nnet3
     Cannot create a new backup.
@@ -186,7 +186,7 @@ If you want to test merge now, you can try on a test branch, to roll back easier
     CONFLICT (modify/delete): egs/ami/s5/local/run_dnn.sh deleted in HEAD and modified in nnet3. Version nnet3 of egs/ami/s5/local/run_dnn.sh left in tree.
     Automatic merge failed; fix conflicts and then commit the result.
     
-Examining the differences reveals that they are small and look genuine. We'll fix them later on a real merge when the feature is complete. Now it is ok to go back to the `master`, drop the `testmerge` branch and push our new `nnet3` branch to make it publicly available.
+Examining the differences reveals that they are small and look genuine. We'll fix them later on a real merge when the feature is complete. Now it is ok to go back to the `nnet3` branch, drop the `testmerge` and push our new `nnet3` branch to make it publicly available.
 
     kkm@yupana:~/work/nnet3test[testmerge *+|MERGING]$ git merge --abort
     kkm@yupana:~/work/nnet3test[master]$ git checkout nnet3
