@@ -186,7 +186,7 @@ If you want to test merge now, you can try on a test branch, to roll back easier
     CONFLICT (modify/delete): egs/ami/s5/local/run_dnn.sh deleted in HEAD and modified in nnet3. Version nnet3 of egs/ami/s5/local/run_dnn.sh left in tree.
     Automatic merge failed; fix conflicts and then commit the result.
     
-Examining the differences reveals that they are small and look genuine. We'll fix them later on a real merge when the feature is complete. Now it is ok to go back to the `nnet3` branch, drop the `testmerge` and push our new `nnet3` branch to make it publicly available.
+Examining the conflicts reveals that they are small and look genuine. We'll fix them later during a real merge when the feature is complete. Now it is ok to go back to the `nnet3` branch, drop the `testmerge` and push our new `nnet3` branch to make it publicly available.
 
     kkm@yupana:~/work/nnet3test[testmerge *+|MERGING]$ git merge --abort
     kkm@yupana:~/work/nnet3test[testmerge]$ git checkout nnet3
