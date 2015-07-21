@@ -2,7 +2,7 @@ We do not have `sandbox/nnet3` in our main kaldi repository imported as a branch
 
 In our case, since SourceForge is down for a few days, we'll do another interesting step. I have found a recently updated `git svn` Kaldi import on github maintained by @jpuigcerver. Fortunately, it was imported with all branches. But Git does not know that `nnet3` is a branch: it is imported as a subdirectory `sandboxes/nnet3` on branch `master`. So we'll also convert it to a branch in process.
 
-Start with a fresh Kaldi clone, then add the new repository as a remote (_remote_ is a misnomer, as a "remote" can still reside in your local filesystem if you just imported it). 
+Start with a fresh Kaldi clone, then add the new repository as a remote (_remote_ is a misnomer, as a "remote" can still reside in your local filesystem if you just imported it fresh from Subversion). 
 
     kkm@yupana:~/work/nnet3test$ git clone git@github.com:kaldi-asr/kaldi.git .
     Cloning into '.'...
@@ -25,7 +25,7 @@ Start with a fresh Kaldi clone, then add the new repository as a remote (_remote
      * [new branch]      master     -> nnet3/master
      * [new branch]      wip-decoder -> nnet3/wip-decoder
 
-Note the _warning: no common commits_. In our case, there are no common commits at all (because in the imported repo, addresses were not mapped). I'll keep the head `nnet3orig` temporarily for an easy reference. I am just used to naming things.
+Note the _warning: no common commits_. In our case, there are no common commits at all (because in the imported repo, e-mail addresses were not mapped, so they differ at the initial commit already). I'll keep the head `nnet3orig` temporarily for an easy reference. I am just used to naming things.
     
     kkm@yupana:~/work/nnet3test[master]$ git co nnet3/master -b nnet3orig --no-track
     Checking out files: 100% (103354/103354), done.
