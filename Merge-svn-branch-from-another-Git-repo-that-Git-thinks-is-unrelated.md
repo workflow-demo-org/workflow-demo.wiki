@@ -55,6 +55,7 @@ Looks like it (you might use the original Subversion history, if it were availab
         git-svn-id: http://svn.code.sf.net/p/kaldi/code@5040 5e6a8d80-dfce-4ca6-a32a-6e07a63d50c8
     
 Looks good, this is what we'll likely find in our `master`:
+
     kkm@yupana:~/work/nnet3test[nnet3orig]$ git log master --grep '5040'
     commit 428af53b5781472d8c98074e4562a67bb6175a46
     Author: Jan Trmal <jtrmal@gmail.com>
@@ -133,9 +134,7 @@ Oops. There is a backup head from our first filter-branch. Remove the backup hea
     WARNING: Ref 'refs/heads/master' is unchanged
     
     real    0m5.834s
-    user    0m3.314s
-    sys     0m2.916s
-    
+
 Why did I use the `master...nnet3` syntax? Well, filter-branch will not rewrite unchanged commits (a SHA1 is deterministic, in the end, so rewriting them is same as not rewriting). I could specify simply `nnet3` and let Git figure out, but that would look at the complete branch history of 5000 commits. Too long. The syntax I used is quick to type, and had `filter-branch` examine both `master` and `nnet3` histories to the common point. 5 seconds and under 200 commits examined, not bad. The absolute minimum set would be specified by `$(git merge-base nnet3 master)..nnet3`, but I would not save any more time by typing this long command. In a script I'd rather use just that instead though.
   
 Now examine 
@@ -153,7 +152,8 @@ The earliest commit on branch has changed, but its parent on master has not, obv
     Deleted branch nnet3orig (was c3c701b).
     kkm@yupana:~/work/nnet3test[nnet3]$ git remote remove nnet3
     
-If you want to test merge now, you can try on a test branch, to roll back easier
+If you want to test merge now, you can try on a test branch, to roll back easier:
+
     kkm@yupana:~/work/nnet3test[nnet3]$ git checkout master -b testmerge
     kkm@yupana:~/work/nnet3test[testmerge]$ git merge nnet3
     Auto-merging src/nnetbin/paste-post.cc
@@ -195,5 +195,3 @@ Examining the differences reveals that they are small and look genuine. We'll fi
     Deleted branch testmerge (was af37d84).
     kkm@yupana:~/work/nnet3test[nnet3]$ git push origin HEAD
     . . . . 
-
-
