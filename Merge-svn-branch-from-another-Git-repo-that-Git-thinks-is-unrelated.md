@@ -32,7 +32,7 @@ Note the _warning: no common commits_. In our case, there are no common commits 
     Switched to a new branch 'nnet3orig'
 
 Note the checkout took a while. Git had to replace all files in the worktree. Now, find the oldest commit that touched the "directory" `sandbox/nnet3`
-    
+
     kkm@yupana:~/work/nnet3test[nnet3orig]$ git log --reverse -- sandbox/nnet3 | head
     commit 3246800a23c51f4d5107371a1642f2a4af190d2e
     Author: danielpovey <danielpovey@5e6a8d80-dfce-4ca6-a32a-6e07a63d50c8>
@@ -125,7 +125,7 @@ Looks good now, so we can make the graft permanent. The `grafts` file is local t
     A previous backup already exists in refs/original/
     Force overwriting the backup with -f
     
-Oops. There is a backup head from our first filter-branch. Remove the backup head and redo (TAB completion is your friend). You may as well the `-f` switch. Just keep in mind it might force more that you expect...
+Oops. There is a backup head from our first filter-branch. Remove the backup head and redo (TAB completion is your friend). You may as well add the `-f` switch instead. Just keep in mind it might force more things that you expect...
 
     kkm@yupana:~/work/nnet3test[nnet3]$ rm .git/refs/original/refs/heads/nnet3
     kkm@yupana:~/work/nnet3test[nnet3]$ time git filter-branch master...nnet3
@@ -189,7 +189,7 @@ If you want to test merge now, you can try on a test branch, to roll back easier
 Examining the differences reveals that they are small and look genuine. We'll fix them later on a real merge when the feature is complete. Now it is ok to go back to the `nnet3` branch, drop the `testmerge` and push our new `nnet3` branch to make it publicly available.
 
     kkm@yupana:~/work/nnet3test[testmerge *+|MERGING]$ git merge --abort
-    kkm@yupana:~/work/nnet3test[master]$ git checkout nnet3
+    kkm@yupana:~/work/nnet3test[testmerge]$ git checkout nnet3
     Switched to branch 'nnet3'
     kkm@yupana:~/work/nnet3test[nnet3]$ git branch -d testmerge
     Deleted branch testmerge (was af37d84).
