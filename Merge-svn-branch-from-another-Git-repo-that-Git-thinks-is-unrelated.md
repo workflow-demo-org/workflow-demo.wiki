@@ -27,7 +27,7 @@ Start with a fresh Kaldi clone, then add the new repository as a remote (_remote
 
 Note the _warning: no common commits_. In our case, there are no common commits at all (because in the imported repo, e-mail addresses were not mapped, so they differ at the initial commit already). I'll keep the head `nnet3orig` temporarily for an easy reference. I am just used to naming things.
     
-    kkm@yupana:~/work/nnet3test[master]$ git co nnet3/master -b nnet3orig --no-track
+    kkm@yupana:~/work/nnet3test[master]$ git checkout nnet3/master -b nnet3orig --no-track
     Checking out files: 100% (103354/103354), done.
     Switched to a new branch 'nnet3orig'
 
@@ -67,7 +67,7 @@ Looks good, this is what we'll likely find in our `master`:
     
 Bingo! Now we know it is the same commit. Make note of its SHA1 *428af53b*. Time to build the nnet3 branch that we'll graft into master:
 
-    kkm@yupana:~/work/nnet3test[nnet3orig]$ git co -b nnet3
+    kkm@yupana:~/work/nnet3test[nnet3orig]$ git checkout -b nnet3
     Switched to a new branch 'nnet3'
     kkm@yupana:~/work/nnet3test[nnet3]$ time git filter-branch --subdirectory-filter sandbox/nnet3 nnet3
     Rewrite c3c701be3f17df6a49e5f31202256c5254056acb (59/59)
