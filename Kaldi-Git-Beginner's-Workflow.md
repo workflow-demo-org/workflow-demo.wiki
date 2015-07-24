@@ -109,7 +109,16 @@ Since we configured Git to keep your changes on top of the history, you see that
 
 The second change is not what it was before, but the "most recent" one is still there. Git even allows you to "amend" the latest commit (see `git commit --amend`), so if you are tracking only configuration changes, you can always keep them in one single commit on the very top of the master.
 
-**NB:** to future-proof your work, if you commit code or script changes that are **not** local configuration changes, and potentially, even if very unlikely, may make their way back to Kaldi developers, do not mix them in a single commit with changes that pertain to your local configuration. Just commit them on your master separately in all cases. This is because working with discrete commits (_cherry-picking_ in Git terms) is much easier that pulling your sources apart line by line, or applying patches by chunk.
+**NB:** to future-proof your work, if you commit code or script changes that are **not** local configuration changes, and potentially, even if very unlikely, may make their way back to Kaldi developers, do not mix them in a single commit with changes that pertain to your local configuration. Just commit them on your master separately in all cases. This is because working with discrete commits (_cherry-picking_ in Git terms) is very easy in Git, but later pulling your sources apart line by line or applying patches by chunk is tedious and error-prone. In short, keep it organized from the very start.
 
 # From User To Contributor
+
+kkm's notes to self:
+* GitHub account
+* Origin branch
+* develop on branch
+* subtract config changes to another branch
+* pull request
+* react on comments
+* delete completed branches
 
