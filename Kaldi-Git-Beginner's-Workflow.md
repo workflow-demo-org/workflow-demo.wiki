@@ -90,157 +90,40 @@ Now you examine your changes, and, since they are good, you commit them:
      1 file changed, 4 deletions(-)
     kkm@yupana:~/kaldi[fishfix $]$
     
-Now you need to create a pull request to the maintaners of Kaldi, so that they can pull the change from your repository. For that, _your repository_ needs to be available online to them. And for that, you need a GitHub account
+Now you need to create a pull request to the maintaners of Kaldi, so that they can pull the change from your repository. For that, _your repository_ needs to be available online to them. And for that, you need a GitHub account.
 
 ## One-time GitHub setup
 
+1. Go to [main Kaldi repository page](https://github.com/kaldi-asr/kaldi) and click on the Fork button. If you do not have an account, GitHub will lead you through necessary steps. 
+2. [Generate and register an SSH key](https://help.github.com/articles/generating-ssh-keys/) with GitHub so that GitHub can identify you. Everyone can read everything on GitHub, but only you can write to your forked repository!
 
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+## Creating a pull request
 
+Make sure your fork is registered under the name `origin` (the alias is arbitrary, this is what we'll use here). If not, add it. The URL is listed on your repository page under "SSH clone URL", and looks like `git@github.com:YOUR_USER_NAME/kaldi.git`.
 
+    kkm@yupana:~/kaldi[fishfix]$ git remote -v
+    golden  https://github.com/kaldi-asr/kaldi.git (fetch)
+    golden  https://github.com/kaldi-asr/kaldi.git (push)
+    kkm@yupana:~/kaldi[fishfix]$ git remote add origin git@github.com:kkm000/kaldi.git
+    kkm@yupana:~/kaldi[fishfix]$ git remote -v
+    golden  https://github.com/kaldi-asr/kaldi.git (fetch)
+    golden  https://github.com/kaldi-asr/kaldi.git (push)
+    origin  git@github.com:kkm000/kaldi.git (fetch)
+    origin  git@github.com:kkm000/kaldi.git (push)
 
+Now push the branch into your fork of Kaldi:
 
+    kkm@yupana:~/kaldi[fishfix]$ git push origin HEAD -u
+    Counting objects: 632, done.
+    Delta compression using up to 12 threads.
+    Compressing objects: 100% (153/153), done.
+    Writing objects: 100% (415/415), 94.45 KiB | 0 bytes/s, done.
+    Total 415 (delta 324), reused 326 (delta 262)
+    To git@github.com:kkm000/kaldi.git
+     * [new branch]      HEAD -> fishfix
+    Branch fishfix set up to track remote branch fishfix from origin.
 
- Maybe you even already have some uncommitted yet changes? This is ok, we'll handle that. 
+`HEAD` tells Git "create branch in the remote repo with the same name as the current branch", and `-u` remembers the connection between your local branch `fishfix` and `origin/fishfix` in your repository. 
 
-
-
-
-kkm's notes to self:
-* GitHub account
-* Origin branch
-* develop on branch
-* subtract config changes to another branch
-* pull request
-* react on comments
-* delete completed branches
-
-
-
-
-
-
-
-
-# Advanced: User Workflow with config changes
-
-It is very likely that you will change some files as needed for your local work. For example, files `egs/*/s*/cmd.sh` will be tailored to your configuration. You have an option to use Git to keep track of these local configuration changes for you, or another of making Git forget about the config files. 
-
-
-You'll commit them to your `master` branch. Git gives you an option to keep your changes on top of `master`, just like uncommitted changes in Subversion live "on top" of your sandbox; just remember that in this workflow you are **not sharing the master branch with anyone**. We'll tell Git to always keep your local changes in the `master` branch on top of changes that you sync into it from the golden master branch.
-
-    kkm@yupana:~/kaldi[master]$ git config branch.master.rebase true
-
-Now we'll make some local configuration changes and commit them.
-
-    kkm@yupana:~/kaldi[master]$ vim egs/librispeech/s5/cmd.sh
-    kkm@yupana:~/kaldi[master *]$ git diff
-    diff --git a/egs/librispeech/s5/cmd.sh b/egs/librispeech/s5/cmd.sh
-    index 6395d96..db8e3c7 100644
-    --- a/egs/librispeech/s5/cmd.sh
-    +++ b/egs/librispeech/s5/cmd.sh
-    @@ -24,7 +24,7 @@ export cuda_cmd="queue.pl -l gpu=1"
-     #export mkgraph_cmd="queue.pl -q all.q@@servers -l ram_free=4G,mem_free=4G"
-    
-     #c) run it locally...
-    -#export train_cmd=run.pl
-    -#export decode_cmd=run.pl
-    -#export cuda_cmd=run.pl
-    -#export mkgraph_cmd=run.pl
-    +export train_cmd=run.pl
-    +export decode_cmd=run.pl
-    +export cuda_cmd=run.pl
-    +export mkgraph_cmd=run.pl
-    kkm@yupana:~/kaldi[master *]$ git commit -a -m 'NOCOMMIT: My local config changes'
-    [master 6169bac] NOCOMMIT: My local config changes
-    1 file changed, 4 insertions(+), 4 deletions(-)
-
-I like to add `NOCOMMIT` to changes that should not ever make their way back into the golden repository. Git ignores it, but if you see it where it should not be, something went wrong.
-
-Now we'll just check the top 2 commits (one of them is yours, another is the last one on the main repo golden/master, as you can see).
-
-    kkm@yupana:~/kaldi[master]$ git log --decorate -2
-    commit 6169bac283c71118cf29112e99a9b4cd8535727f (HEAD, master)
-    Author: kkm <kkm@smartaction.com>
-    Date:   Fri Jul 24 12:05:17 2015 -0700
-    
-        NOCOMMIT: My local config changes
-    
-    commit 658e1b479083103d32575bd24076fae77dd835ad (golden/master, golden/HEAD)
-    Merge: 6d2d5a3 0209f1b
-    Author: Daniel Povey <dpovey@gmail.com>
-    Date:   Thu Jul 23 16:04:35 2015 -0700
-    
-        Merge pull request #21 from nicolamontecchio/mac-build-fixes
-    
-        uni32_t to int64 when doing subtraction
-
-So let's assume you compiled kaldi, prepared some data (a couple hours passed), trained a model (a few days more passed), and then at some point figured out that you need to get a recently committed fox to one of libraries, or maybe a new tool--so you need to get latest changes from the golden master to your master. This is as easy as
-
-    kkm@yupana:~/kaldi[master]$ git pull golden
-    remote: Counting objects: 148, done.
-    remote: Compressing objects: 100% (55/55), done.
-    remote: Total 148 (delta 111), reused 130 (delta 93), pack-reused 0
-    Receiving objects: 100% (148/148), 18.39 KiB | 0 bytes/s, done.
-    Resolving deltas: 100% (111/111), completed with 63 local objects.
-    From https://github.com/kaldi-asr/kaldi
-       658e1b4..827a5d6  master     -> golden/master
-    First, rewinding head to replay your work on top of it...
-    Applying: NOCOMMIT: My local config changes
-
-Since we configured Git to keep your changes on top of the history, you see that your changes were explicitly reapplied to the branch after golden master changes were fetched. You can confirm that your change is still on top:
-
-    kkm@yupana:~/kaldi[master]$ git log --decorate -2
-    commit 312165166be3f2e970db33bc903802971823d062 (HEAD, master)
-    Author: kkm <kkm@smartaction.com>
-    Date:   Fri Jul 24 12:05:17 2015 -0700
-    
-        NOCOMMIT: My local config changes
-    
-    commit 827a5d62cd31cd726e6d1b417fb043b3c6fa9b9b (golden/master, golden/HEAD)
-    Merge: 514e1ac 55c7917
-    Author: Daniel Povey <dpovey@gmail.com>
-    Date:   Fri Jul 24 11:54:07 2015 -0700
-    
-        Merge pull request #12 from jtrmal/irstlm-checks
-    
-        Irstlm checks
-
-The second change is not what it was before, but the "most recent" one is still there. Git even allows you to "amend" the latest commit (see `git commit --amend`), so if you are tracking only configuration changes, you can always keep them in one single commit on the very top of the master. This is a bit of more advanced technique, but this is something easy to do with Git but impossible with subversion, so we thought we would at the least mention it.
-
-
-
-# From User To Contributor
-
-At some point you decided to change Kaldi code, be it scripts or source. Maybe you made a simple bug fix. Maybe you are contributing a whole recipe. In any case, do your work on a branch. 
-
-kkm's notes to self:
-* GitHub account
-* Origin branch
-* develop on branch
-* subtract config changes to another branch
-* pull request
-* react on comments
-* delete completed branches
+Now go to your repository page and [create a pull request](https://help.github.com/articles/creating-a-pull-request/). Examine your changes, and submit the request if everything looks good. The maintainers will receive the request and either accept it or comment on it. Follow the comments, commit fixes on your branch, push to `origin` again, and GitHub will automatically update the pull request web page. Then reply e. g. "Done" under the comments that you received, so that they know you followed up on their comments.
 
