@@ -125,5 +125,5 @@ Now push the branch into your fork of Kaldi:
 
 `HEAD` tells Git "create branch in the remote repo with the same name as the current branch", and `-u` remembers the connection between your local branch `fishfix` and `origin/fishfix` in your repository. 
 
-Now go to your repository page and [create a pull request](https://help.github.com/articles/creating-a-pull-request/). Examine your changes, and submit the request if everything looks good. The maintainers will receive the request and either accept it or comment on it. Follow the comments, commit fixes on your branch, push to `origin` again, and GitHub will automatically update the pull request web page. Then reply e. g. "Done" under the comments that you received, so that they know you followed up on their comments.
+Now go to your repository page and [create a pull request](https://help.github.com/articles/creating-a-pull-request/). [Examine your changes](https://github.com/kaldi-asr/kaldi/pull/31), and submit the request if everything looks good. The maintainers will receive the request and either accept it or comment on it. Follow the comments, commit fixes on your branch, push to `origin` again, and GitHub will automatically update the pull request web page. Then reply e. g. "Done" under the comments that you received, so that they know you followed up on their comments.
 
