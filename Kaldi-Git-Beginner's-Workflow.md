@@ -13,7 +13,18 @@ Also, set short names for the most useful git commands you type most often
     $ git config --global alias.br branch
     $ git config --global alias.st status
 
-# The User workflow
+You may go fancy and modify your `PS1` shell variable so that it includes literally `$(__git_ps1 "[%s]")`. This command will turn into Git branch name and uncommitted file markers. I have this in my `~/.bashrc`:
+
+```bash
+PS1='\[\033[00;32m\]\u@\h\[\033[0m\]:\[\033[00;33m\]\w\[\033[01;36m\]$(__git_ps1 "[%s]")\[\033[01;33m\]\$\[\033[00m\] '
+export GIT_PS1_SHOWDIRTYSTATE=true GIT_PS1_SHOWSTASHSTATE=true
+# fake __git_ps1 if git not installed
+if [ "$(type -t __git_ps1)" == "" ]; then
+  function __git_ps1() { :; }
+fi
+```
+
+# The User Workflow
 
 Set up your repository and the working directory with this command:
 
@@ -28,7 +39,64 @@ Set up your repository and the working directory with this command:
     kkm@yupana:~$ cd kaldi/
     kkm@yupana:~/kaldi[master]$
 
-Now, you are ready to configure and compile Kaldi. It is very likely that you will change some files as needed for your local work. For example, files `egs/*/s*/cmd.sh` will be tailored to your configuration. You'll commit them to your `master` branch. Git gives you an option to keep your changes on top of `master`, just like uncommitted changes in Subversion live "on top" of your sandbox; just remember that you are **not sharing the master branch with anyone**. We'll tell Git to always keep your local changes in the `master` branch on top of changes that you sync into it from the golden master branch.
+Now, you are ready to configure and compile Kaldi and work with it. Once in a while you want the latest changes in your local branch. This is akin to what you usually did with `svn update`. But please first let's agree to one thing: you do not commit any files on the master branch. We'll get to that below. So far, you are only using the code. It will be hard to untangle if you do not follow the rule, and Git is so amazingly easy at branching, that you always want to do your work on a branch.
+
+    kkm@yupana:~/kaldi[master]$ git pull golden
+    remote: Counting objects: 148, done.
+    remote: Compressing objects: 100% (55/55), done.
+    remote: Total 148 (delta 111), reused 130 (delta 93), pack-reused 0
+    Receiving objects: 100% (148/148), 18.39 KiB | 0 bytes/s, done.
+    Resolving deltas: 100% (111/111), completed with 63 local objects.
+    From https://github.com/kaldi-asr/kaldi
+       658e1b4..827a5d6  master     -> golden/master
+
+The command you use is `git pull`, and `golden` is the alias we used to designate the main replica of the Kaldi repository before.
+
+# From User To Contributor
+
+At some point you decided to change Kaldi code, be it scripts or source. Maybe you made a simple bug fix. Maybe you are contributing a whole recipe. In any case, your always do your work on a branch. Even if you have uncommitted changes, Git handles that. 
+
+    kkm@yupana:~/kaldi[master *$]$ git fetch golden
+    kkm@yupana:~/kaldi[master *$]$ git co golden/master -b myfix
+    M       README.txt
+    Branch myfix set up to track remote branch master from golden.
+    Switched to a new branch 'myfix'
+    kkm@yupana:~/kaldi[myfix *$]$
+
+So what we did here, we first *fetched* the current changes to the golden repository to your machine. This did not update your master (in fact, you cannot pull if you have local worktree changes), but did update the remote reference `golden/master`. In the second command, we forked off a branch in your local repository, called `myfix`. Was it more logical to branch off `master`? Not at all! First, this is one operation more. You do not *need* to update the master, so why would you? Second, we agreed (remember?) that master will have no changes, and you had some. Third, and believe me, this happens, you might have committed something to your master by mistake, and you do not want to bring this feral change into your new branch. 
+
+
+
+
+
+
+ Maybe you even already have some uncommitted yet changes? This is ok, we'll handle that. 
+
+
+
+
+kkm's notes to self:
+* GitHub account
+* Origin branch
+* develop on branch
+* subtract config changes to another branch
+* pull request
+* react on comments
+* delete completed branches
+
+
+
+
+
+
+
+
+# Advanced: User Workflow with config changes
+
+It is very likely that you will change some files as needed for your local work. For example, files `egs/*/s*/cmd.sh` will be tailored to your configuration. You have an option to use Git to keep track of these local configuration changes for you, or another of making Git forget about the config files. 
+
+
+You'll commit them to your `master` branch. Git gives you an option to keep your changes on top of `master`, just like uncommitted changes in Subversion live "on top" of your sandbox; just remember that in this workflow you are **not sharing the master branch with anyone**. We'll tell Git to always keep your local changes in the `master` branch on top of changes that you sync into it from the golden master branch.
 
     kkm@yupana:~/kaldi[master]$ git config branch.master.rebase true
 
@@ -107,11 +175,13 @@ Since we configured Git to keep your changes on top of the history, you see that
     
         Irstlm checks
 
-The second change is not what it was before, but the "most recent" one is still there. Git even allows you to "amend" the latest commit (see `git commit --amend`), so if you are tracking only configuration changes, you can always keep them in one single commit on the very top of the master.
+The second change is not what it was before, but the "most recent" one is still there. Git even allows you to "amend" the latest commit (see `git commit --amend`), so if you are tracking only configuration changes, you can always keep them in one single commit on the very top of the master. This is a bit of more advanced technique, but this is something easy to do with Git but impossible with subversion, so we thought we would at the least mention it.
 
-**NB:** to future-proof your work, if you commit code or script changes that are **not** local configuration changes, and potentially, even if very unlikely, may make their way back to Kaldi developers, do not mix them in a single commit with changes that pertain to your local configuration. Just commit them on your master separately in all cases. This is because working with discrete commits (_cherry-picking_ in Git terms) is very easy in Git, but later pulling your sources apart line by line or applying patches by chunk is tedious and error-prone. In short, keep it organized from the very start.
+
 
 # From User To Contributor
+
+At some point you decided to change Kaldi code, be it scripts or source. Maybe you made a simple bug fix. Maybe you are contributing a whole recipe. In any case, do your work on a branch. 
 
 kkm's notes to self:
 * GitHub account
