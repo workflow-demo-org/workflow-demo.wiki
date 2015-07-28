@@ -54,17 +54,69 @@ The command you use is `git pull`, and `golden` is the alias we used to designat
 
 # From User To Contributor
 
-At some point you decided to change Kaldi code, be it scripts or source. Maybe you made a simple bug fix. Maybe you are contributing a whole recipe. In any case, your always do your work on a branch. Even if you have uncommitted changes, Git handles that. 
+At some point you decided to change Kaldi code, be it scripts or source. Maybe you made a simple bug fix. Maybe you are contributing a whole recipe. In any case, your always do your work on a branch. Even if you have uncommitted changes, Git handles that. For example, you just realized that the `fisher_english` recipe does not actually make use of `hubscr.pl` for scoring, but checks it exists and fails. You quickly fixed that in your work tree and want to share this change with the project.
+
+## Work locally on a branch 
 
     kkm@yupana:~/kaldi[master *$]$ git fetch golden
-    kkm@yupana:~/kaldi[master *$]$ git co golden/master -b myfix
-    M       README.txt
-    Branch myfix set up to track remote branch master from golden.
-    Switched to a new branch 'myfix'
+    kkm@yupana:~/kaldi[master *$]$ git co golden/master -b fishfix --no-track
+    M       fisher_english/s5/local/score.sh
+    Branch fishfix set up to track remote branch master from golden.
+    Switched to a new branch 'fishfix'
     kkm@yupana:~/kaldi[myfix *$]$
 
-So what we did here, we first *fetched* the current changes to the golden repository to your machine. This did not update your master (in fact, you cannot pull if you have local worktree changes), but did update the remote reference `golden/master`. In the second command, we forked off a branch in your local repository, called `myfix`. Was it more logical to branch off `master`? Not at all! First, this is one operation more. You do not *need* to update the master, so why would you? Second, we agreed (remember?) that master will have no changes, and you had some. Third, and believe me, this happens, you might have committed something to your master by mistake, and you do not want to bring this feral change into your new branch. 
+So what we did here, we first _fetched_ the current changes to the golden repository to your machine. This did not update your master (in fact, you cannot pull if you have local worktree changes), but did update the remote reference `golden/master`. In the second command, we forked off a branch in your local repository, called `fishfix`. Was it more logical to branch off `master`? Not at all! First, this is one operation more. You do not *need* to update the master, so why would you? Second, we agreed (remember?) that master will have no changes, and you had some. Third, and believe me, this happens, you might have committed something to your master by mistake, and you do not want to bring this feral change into your new branch. 
 
+Now you examine your changes, and, since they are good, you commit them:
+
+    kkm@yupana:~/kaldi[fishfix *$]$ git diff
+    diff --git a/egs/fisher_english/s5/local/score.sh b/egs/fisher_english/s5/local/score.sh
+    index 60e4706..552fada 100755
+    --- a/egs/fisher_english/s5/local/score.sh
+    +++ b/egs/fisher_english/s5/local/score.sh
+    @@ -27,10 +27,6 @@ dir=$3
+    
+     model=$dir/../final.mdl # assume model one level up from decoding dir.
+    
+    -hubscr=$KALDI_ROOT/tools/sctk/bin/hubscr.pl
+    -[ ! -f $hubscr ] && echo "Cannot find scoring program at $hubscr" && exit 1;
+    -hubdir=`dirname $hubscr`
+    -
+     for f in $data/text $lang/words.txt $dir/lat.1.gz; do
+       [ ! -f $f ] && echo "$0: expecting file $f to exist" && exit 1;
+     done
+    kkm@yupana:~/kaldi[fishfix *$]$ git commit -am 'fisher_english scoring does not really need hubscr.pl from sctk.'
+    [fishfix d7d76fe] fisher_english scoring does not really need hubscr.pl from sctk.
+     1 file changed, 4 deletions(-)
+    kkm@yupana:~/kaldi[fishfix $]$
+    
+Now you need to create a pull request to the maintaners of Kaldi, so that they can pull the change from your repository. For that, _your repository_ needs to be available online to them. And for that, you need a GitHub account
+
+## One-time GitHub setup
+
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 
 
 
