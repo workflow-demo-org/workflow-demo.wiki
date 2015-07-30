@@ -13,12 +13,12 @@ Also, set short names for the most useful git commands you type most often
     $ git config --global alias.br branch
     $ git config --global alias.st status
 
-You may go fancy and modify your `PS1` shell variable so that it includes literally `$(__git_ps1 "[%s]")`. This command will turn into Git branch name and uncommitted file markers. I have this in my `~/.bashrc`:
+Another very useful utility comes with `git-prompts.sh`, bash prompt extensions for Git (if you do not have it, search the internet how to install it on your system). When installed, it provides a shell function `__git_ps1` that, when added to the prompt, expands into the current branch name and pending commit markers, so you do not forget where you are. You may modify your `PS1` shell variable so that it includes literally `$(__git_ps1 "[%s]")`. I have this in my `~/.bashrc`:
 
 ```bash
 PS1='\[\033[00;32m\]\u@\h\[\033[0m\]:\[\033[00;33m\]\w\[\033[01;36m\]$(__git_ps1 "[%s]")\[\033[01;33m\]\$\[\033[00m\] '
 export GIT_PS1_SHOWDIRTYSTATE=true GIT_PS1_SHOWSTASHSTATE=true
-# fake __git_ps1 if git not installed
+# fake __git_ps1 when git-prompts.sh not installed
 if [ "$(type -t __git_ps1)" == "" ]; then
   function __git_ps1() { :; }
 fi
@@ -89,6 +89,8 @@ Now you examine your changes, and, since they are good, you commit them:
     [fishfix d7d76fe] fisher_english scoring does not really need hubscr.pl from sctk.
      1 file changed, 4 deletions(-)
     kkm@yupana:~/kaldi[fishfix]$
+
+Note that the `-a` switch to `git commit` makes it commit all modified files (we had only one changed, so why not?). If you want to separate file modifications into multiple features to submit separately, `git add` specific files followed by `git commit` without the `-a` switch, and then start another branch off the same point as the first one for the next fix: `git co golden/master -b another-fix --no-track`, where you could add and commit other changed files. With Git, it is not uncommon to have a dozen branches going. Remember that it is extremely easy to combine multiple feature branches into one, but splitting one large changeset into many smaller features involves more work.
     
 Now you need to create a pull request to the maintaners of Kaldi, so that they can pull the change from your repository. For that, _your repository_ needs to be available online to them. And for that, you need a GitHub account.
 
@@ -123,7 +125,6 @@ Now push the branch into your fork of Kaldi:
      * [new branch]      HEAD -> fishfix
     Branch fishfix set up to track remote branch fishfix from origin.
 
-`HEAD` tells Git "create branch in the remote repo with the same name as the current branch", and `-u` remembers the connection between your local branch `fishfix` and `origin/fishfix` in your repository. 
+`HEAD` in `git push` tells Git "create branch in the remote repo with the same name as the current branch", and `-u` remembers the connection between your local branch `fishfix` and `origin/fishfix` in your repository. 
 
 Now go to your repository page and [create a pull request](https://help.github.com/articles/creating-a-pull-request/). [Examine your changes](https://github.com/kaldi-asr/kaldi/pull/31), and submit the request if everything looks good. The maintainers will receive the request and either accept it or comment on it. Follow the comments, commit fixes on your branch, push to `origin` again, and GitHub will automatically update the pull request web page. Then reply e. g. "Done" under the comments that you received, so that they know you followed up on their comments.
-
